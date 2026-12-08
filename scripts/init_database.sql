@@ -1,8 +1,17 @@
 /******************************************************************************
-Autor      : Leslie
-Proyecto   : Data Warehouse
-Descripción: Creación de la base de datos y esquemas del Data Warehouse
-Fecha      : ##/##/2026
+PROYECTO    : Data Warehouse
+AUTOR       : Leslie
+DESCRIPCIÓN : Creación de la base de datos y esquemas del Data Warehouse
+
+WARNING:
+- Este script debe ejecutarse únicamente en entornos autorizados.
+- Verifique que la base de datos 'DataWarehouse' no corresponda a un
+  entorno productivo existente antes de continuar.
+- El script NO elimina ni modifica bases de datos existentes; únicamente
+  crea objetos cuando estos no existen.
+- Se requieren privilegios de creación de bases de datos y esquemas.
+- Ejecute con precaución si dispone de permisos de administrador (sysadmin).
+
 ******************************************************************************/
 
 USE master;
@@ -16,50 +25,37 @@ IF NOT EXISTS (
 )
 BEGIN
     CREATE DATABASE DataWarehouse;
+
     PRINT 'Base de datos DataWarehouse creada correctamente.';
 END
 ELSE
 BEGIN
-    PRINT 'La base de datos DataWarehouse ya existe.';
+    PRINT 'ADVERTENCIA: La base de datos DataWarehouse ya existe.';
+    PRINT 'Revise el entorno antes de continuar.';
 END
 GO
 
 USE DataWarehouse;
 GO
 
--- Crear esquema Bronze si no existe
-IF NOT EXISTS (
-    SELECT 1
-    FROM sys.schemas
-    WHERE name = 'bronze'
-)
+-- Crear esquema bronze si no existe
+IF NOT EXISTS (SELECT 1 FROM sys.schemas WHERE name = 'bronze')
 BEGIN
     EXEC('CREATE SCHEMA bronze');
-    PRINT 'Esquema bronze creado.';
 END
 GO
 
--- Crear esquema Silver si no existe
-IF NOT EXISTS (
-    SELECT 1
-    FROM sys.schemas
-    WHERE name = 'silver'
-)
+-- Crear esquema silver si no existe
+IF NOT EXISTS (SELECT 1 FROM sys.schemas WHERE name = 'silver')
 BEGIN
     EXEC('CREATE SCHEMA silver');
-    PRINT 'Esquema silver creado.';
 END
 GO
 
--- Crear esquema Gold si no existe
-IF NOT EXISTS (
-    SELECT 1
-    FROM sys.schemas
-    WHERE name = 'gold'
-)
+-- Crear esquema gold si no existe
+IF NOT EXISTS (SELECT 1 FROM sys.schemas WHERE name = 'gold')
 BEGIN
     EXEC('CREATE SCHEMA gold');
-    PRINT 'Esquema gold creado.';
 END
 GO
 
